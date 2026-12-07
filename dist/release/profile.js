@@ -13,4 +13,7 @@ export const PROFILE = Object.freeze({
   // The research view that holds the real records when this site keeps only a practice copy.
   // Production holds the real ones itself.
   practiceOf: '',
+  // The document a practice copy is refreshed from. Production keeps the real records itself, so
+  // there is none: its research document can never be replaced as a whole.
+  practiceSource: '',
 });

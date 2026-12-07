@@ -113,7 +113,8 @@ test('the two sites keep separate documents and offer the same profile fields', 
   const shape = value => value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, shape(value[key])])) : typeof value;
   const covers = (wide, narrow) => typeof narrow === 'string' ? wide === narrow : !!wide && typeof wide === 'object' && Object.keys(narrow).every(key => covers(wide[key], narrow[key]));
   assert.ok(covers(shape(STAGING), shape(PRODUCTION)), 'the test-server profile lost a field production still has');
-  assert.deepEqual(Object.keys(shape(STAGING)).filter(key => !(key in PRODUCTION)), ['practiceSource'], 'fields the next release must add to dist/release/profile.js');
+  assert.deepEqual(Object.keys(shape(STAGING)).filter(key => !(key in PRODUCTION)), [], 'fields the next release must add to dist/release/profile.js');
+  assert.equal(PRODUCTION.practiceSource, '', 'production\'s research document is never replaced as a whole');
   assert.equal(STAGING.practiceSource, PRODUCTION.files.research, 'the practice copy is refreshed from production\'s own research document');
   for (const key of Object.keys(STAGING.files)) assert.notEqual(PRODUCTION.files[key], STAGING.files[key], `both sites would write ${STAGING.files[key]}`);
   // The history of the status branch tells the two sites' writes apart by their first word.

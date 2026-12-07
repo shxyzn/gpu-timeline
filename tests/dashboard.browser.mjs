@@ -1233,8 +1233,8 @@ try {
     assert.equal((await reader.evaluate(()=>navigator.clipboard.readText())).split('\n').length,4);
     // The button itself says what was copied: the status line may be far above it.
     assert.equal(await card.locator('[data-rs-copy-project]').innerText(),'3건 복사됨');
-    // Report tools are on the test server only until the next release.
-    if(site.profile==='test'){
+    // Report tools, on both sites since the release of 2026-12-07.
+    {
       // The targets of the listed projects, or of one card, as the table a progress report asks for.
       await reader.locator('#rs-copy-targets').click();
       const targetRows=(await reader.evaluate(()=>navigator.clipboard.readText())).split('\n').map(line=>line.split('\t'));
@@ -1246,7 +1246,7 @@ try {
       await card.locator('[data-rs-copy-targets]').click();
       assert.equal((await reader.evaluate(()=>navigator.clipboard.readText())).split('\n').length,3);
       assert.match(await reader.locator('#rs-feedback').innerText(),/‘IITP 멀티모달’의 목표 2줄을 표로 복사했어요/);
-    }else assert.equal(await reader.locator('#rs-copy-targets,[data-rs-copy-targets],#rs-calendar').count(),0);
+    }
     await card.locator('summary',{hasText:'사사한 실적 3건'}).click();
     assert.equal(await card.locator('.rs-line').count(),3);
     const customLine=card.locator('.rs-line',{hasText:'Submitted paper'});
@@ -1318,7 +1318,7 @@ try {
     await reader.screenshot({path:path.join(output,'research-outputs-desktop.png'),fullPage:true});
     await reader.locator('#rs-tab-schedule').click();
     assert.match(await reader.locator('#rs-schedule').innerText(),/기한이 지났어요[\s\S]*SW 등록 1건 남음[\s\S]*다가오는 기한[\s\S]*연차보고서 제출[\s\S]*SCI\(E\) 논문 1편 남음[\s\S]*과제 종료/);
-    if(site.profile==='test'){
+    {
       // Upcoming deadlines as a file a calendar app can import; passed ones stay out of it.
       const [calendarFile]=await Promise.all([reader.waitForEvent('download'),reader.locator('#rs-calendar').click()]);
       assert.match(calendarFile.suggestedFilename(),/^cvml-research-deadlines-\d{8}\.ics$/);
@@ -1356,9 +1356,9 @@ try {
     assert.equal(await reader.title(),'CVML Workspace');
     await reader.waitForFunction(()=>document.getElementById('workspace-home').innerText.includes('여유 GPU'));
     assert.equal(await reader.locator('#workspace-home .ws-card-label').first().innerText(),site.profile==='test'?'연구과제 · 연습용 기록':'연구과제');
-    // Seasonal decorations are on the test server only: a scene for the season and the time of
-    // day on the home, particles behind every page, lights in December. They never take the pointer.
-    if(site.profile==='test'){
+    // Seasonal decorations on both sites: a scene for the season and the time of day on the home,
+    // a sky and particles behind every page, lights in December. They never take the pointer.
+    {
       const body=await reader.evaluate(()=>({...document.body.dataset}));
       assert.ok(['spring','summer','autumn','winter'].includes(body.season)&&['dawn','day','dusk','night'].includes(body.daypart),JSON.stringify(body));
       const hero=reader.locator('#workspace-home .ws-hero');
@@ -1389,13 +1389,13 @@ try {
       assert.equal(await hero.getAttribute('data-season'),body.season);
       assert.ok(await reader.locator('.decor-p').count()>0);
       assert.ok(await fits(reader),'the decorated home overflows');
-    }else assert.equal(await reader.locator('.ws-hero,#decor-sky,.decor-lights').count(),0);
-    // The home of the test server lists the latest changes and who made them.
-    if(site.profile==='test'){
+    }
+    // The home lists the latest changes and who made them.
+    {
       assert.equal(await reader.locator('.ws-recent .ws-changes li').count(),5);
       assert.match(await reader.locator('.ws-recent').innerText(),/최근 변경[\s\S]*실적[\s\S]*Published driving paper[\s\S]*홍길동 · [\s\S]*추가/);
       assert.equal(await reader.locator('.ws-recent script').count(),0);
-    }else assert.equal(await reader.locator('.ws-recent').count(),0);
+    }
     assert.match(await reader.locator('#workspace-home').innerText(),/테스트 사용자님, 안녕하세요[\s\S]*실적 1\s*건 더 필요[\s\S]*여유 GPU[\s\S]*챙겨야 할 기한[\s\S]*연차보고서 제출/);
     await reader.screenshot({path:path.join(output,'workspace-home-desktop.png'),fullPage:true});
     await reader.locator('#workspace-home .ws-card').first().click();
