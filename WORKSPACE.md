@@ -84,6 +84,7 @@ WORKSPACE_OLD_PASSWORD='지금 비밀번호' WORKSPACE_PASSWORD='새 비밀번�
 | `research-store.js` | 암호화한 문서 읽기·저장, 충돌 시 재시도 |
 | `research-board.js` | 연구과제 화면과 입력 창 |
 | `profile.js` | 이 사본이 어느 화면인지: 이름, 두 페이지의 주소, 저장 파일, 연습용 사본 여부 |
+| `season-model.js`, `season.js`, `season.css` | 계절·시간 장식. 계절(월), 새벽·낮·저녁·밤(서울 일출·일몰 표), 특별한 날(12월 1–26일 크리스마스, 12월 31일–1월 2일 새해, `calendar.js`의 설날·추석)을 정하고 홈 풍경·배경 입자·전구를 그립니다. 장식은 모두 `aria-hidden`이고 포인터를 받지 않습니다. 홈의 `장식` 버튼에서 고른 계절·시간과 움직임 여부는 브라우저의 `localStorage`(`cvml.workspace.decor.v1`)에만 저장됩니다. |
 
 ## 정식 화면과 테스트 서버
 

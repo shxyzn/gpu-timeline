@@ -1,11 +1,11 @@
 import {dashboardView,openExperiment,refreshDashboard} from '../app.js?patch=workspace-4';
-import {progressValue,experimentPresentation,humanDuration,gpuReadings} from './current-model.js?v=workspace-12';
+import {progressValue,experimentPresentation,humanDuration,gpuReadings} from './current-model.js?v=workspace-13';
 import {health,jobETA,timestamp,apiSlot} from '../model.js';
 import {budgetUsage,dollars,usageStatus} from '../openrouter-model.js?v=1.2.0';
-import {availableCurrentView,isUnavailable} from './availability-model.js?v=workspace-12';
-import {repairPanel} from './availability-ui.js?v=workspace-12';
-import './parcel.js?v=workspace-12';
-import './parcel-board.js?v=workspace-12';
+import {availableCurrentView,isUnavailable} from './availability-model.js?v=workspace-13';
+import {repairPanel} from './availability-ui.js?v=workspace-13';
+import './parcel.js?v=workspace-13';
+import './parcel-board.js?v=workspace-13';
 
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -138,7 +138,7 @@ document.querySelector('.priority-tabs').addEventListener('keydown',event=>{
 routeHash();
 renderCurrent();
 
-import './monitoring.js?v=workspace-12';
-import './availability.js?v=workspace-12';
+import './monitoring.js?v=workspace-13';
+import './availability.js?v=workspace-13';
 
-import './api-usage.js?v=workspace-12';
+import './api-usage.js?v=workspace-13';

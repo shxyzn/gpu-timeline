@@ -1356,6 +1356,35 @@ try {
     assert.equal(await reader.title(),'CVML Workspace');
     await reader.waitForFunction(()=>document.getElementById('workspace-home').innerText.includes('여유 GPU'));
     assert.equal(await reader.locator('#workspace-home .ws-card-label').first().innerText(),site.profile==='test'?'연구과제 · 연습용 기록':'연구과제');
+    // Seasonal decorations are on the test server only: a scene for the season and the time of
+    // day on the home, particles behind every page, lights in December. They never take the pointer.
+    if(site.profile==='test'){
+      const body=await reader.evaluate(()=>({...document.body.dataset}));
+      assert.ok(['spring','summer','autumn','winter'].includes(body.season)&&['dawn','day','dusk','night'].includes(body.daypart),JSON.stringify(body));
+      const hero=reader.locator('#workspace-home .ws-hero');
+      assert.deepEqual(await hero.evaluate(e=>[e.dataset.season,e.dataset.daypart]),[body.season,body.daypart]);
+      assert.equal(await reader.locator('.ws-bar .decor-lights i').count(),body.occasion==='christmas'?22:0);
+      assert.deepEqual(await reader.evaluate(()=>{const sky=document.getElementById('decor-sky');return [sky.getAttribute('aria-hidden'),getComputedStyle(sky).pointerEvents,getComputedStyle(sky).position];}),['true','none','fixed']);
+      assert.equal(await reader.locator('.ws-hero-sky[aria-hidden=true],.ws-hero-land[aria-hidden=true]').count(),2);
+      // Any season and time of day can be picked; the choice stays in this browser.
+      await reader.locator('.ws-decor summary').click();
+      await reader.locator('[data-decor-season=summer]').click();
+      await reader.locator('[data-decor-daypart=night]').click();
+      assert.deepEqual(await hero.evaluate(e=>[e.dataset.season,e.dataset.daypart]),['summer','night']);
+      assert.equal(await reader.evaluate(()=>document.activeElement.dataset.decorKey),'daypart:night','the pressed choice keeps keyboard focus');
+      assert.equal(await reader.locator('.ws-decor').evaluate(details=>details.open),true);
+      assert.ok(await reader.locator('.ws-hero .decor-firefly').count()>0,'a summer night has fireflies');
+      assert.match(await reader.locator('.ws-decor summary').innerText(),/여름 · 밤/);
+      assert.deepEqual(JSON.parse(await reader.evaluate(()=>localStorage.getItem('cvml.workspace.decor.v1'))),{season:'summer',daypart:'night',motion:true});
+      await reader.locator('[data-decor-motion]').click();
+      assert.deepEqual([await reader.locator('.decor-p').count(),await reader.evaluate(()=>document.body.dataset.decorMoving)],[0,'off']);
+      await reader.locator('[data-decor-motion]').click();
+      await reader.locator('[data-decor-season=auto]').click();
+      await reader.locator('[data-decor-daypart=auto]').click();
+      assert.equal(await hero.getAttribute('data-season'),body.season);
+      assert.ok(await reader.locator('.decor-p').count()>0);
+      assert.ok(await fits(reader),'the decorated home overflows');
+    }else assert.equal(await reader.locator('.ws-hero,#decor-sky,.decor-lights').count(),0);
     // The home of the test server lists the latest changes and who made them.
     if(site.profile==='test'){
       assert.equal(await reader.locator('.ws-recent .ws-changes li').count(),5);

@@ -1,6 +1,6 @@
 import {dashboardView} from '../app.js?patch=workspace-4';
-import {isUnavailable,repairState} from './availability-model.js?v=workspace-12';
-import {repairPanel,escapeAvailability as esc} from './availability-ui.js?v=workspace-12';
+import {isUnavailable,repairState} from './availability-model.js?v=workspace-13';
+import {repairPanel,escapeAvailability as esc} from './availability-ui.js?v=workspace-13';
 
 const $=id=>document.getElementById(id);
 const setText=(element,value)=>{if(element&&element.textContent!==value)element.textContent=value;};
