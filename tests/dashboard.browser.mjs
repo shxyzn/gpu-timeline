@@ -1380,7 +1380,8 @@ try {
       assert.equal(await reader.locator('.ws-decor').evaluate(details=>details.open),true);
       assert.ok(await reader.locator('.ws-hero .decor-firefly').count()>0,'a summer night has fireflies');
       assert.match(await reader.locator('.ws-decor summary').innerText(),/여름 · 밤/);
-      assert.deepEqual(JSON.parse(await reader.evaluate(()=>localStorage.getItem('cvml.workspace.decor.v1'))),{season:'summer',daypart:'night',motion:true});
+      const stored=JSON.parse(await reader.evaluate(()=>localStorage.getItem('cvml.workspace.decor.v1')));
+      assert.deepEqual([stored.season,stored.daypart,stored.motion],['summer','night',true]);
       await reader.locator('[data-decor-motion]').click();
       assert.deepEqual([await reader.locator('.decor-p').count(),await reader.evaluate(()=>document.body.dataset.decorMoving)],[0,'off']);
       await reader.locator('[data-decor-motion]').click();
@@ -1389,6 +1390,25 @@ try {
       assert.equal(await hero.getAttribute('data-season'),body.season);
       assert.ok(await reader.locator('.decor-p').count()>0);
       assert.ok(await fits(reader),'the decorated home overflows');
+    }
+    // The page background can be switched off from the home: the plain grey page comes back, with
+    // no sky, scenery, particles or lights; the home's own scene stays. Test server only for now.
+    if(site.profile==='test'){
+      const quick=reader.locator('.ws-decor-quick');
+      assert.equal(await quick.innerText(),'배경 장식 끄기');
+      await quick.click();
+      assert.deepEqual(await reader.evaluate(()=>[document.getElementById('decor-sky').hidden,document.getElementById('decor-sky').children.length,document.querySelectorAll('.decor-lights').length,document.body.dataset.decorBackdrop,getComputedStyle(document.body).backgroundColor!=='rgba(0, 0, 0, 0)']),[true,0,0,'off',true]);
+      assert.equal(await reader.locator('#workspace-home .ws-hero').count(),1);
+      assert.equal(await reader.locator('.ws-decor-quick').innerText(),'배경 장식 켜기');
+      assert.equal(await reader.evaluate(()=>document.activeElement.dataset.decorKey),'backdrop-quick','the switch keeps keyboard focus');
+      assert.equal(JSON.parse(await reader.evaluate(()=>localStorage.getItem('cvml.workspace.decor.v1'))).backdrop,false);
+      // The choice is the browser's: another page of the workspace opens without the background too.
+      await openView(reader,'research');
+      assert.equal(await reader.evaluate(()=>document.getElementById('decor-sky').hidden),true);
+      await openView(reader,'home');
+      await reader.locator('.ws-decor-quick').click();
+      assert.deepEqual(await reader.evaluate(()=>[document.getElementById('decor-sky').hidden,document.body.dataset.decorBackdrop]),[false,'on']);
+      assert.ok(await reader.locator('#decor-sky .decor-veil').count()===1);
     }
     // The home lists the latest changes and who made them.
     {

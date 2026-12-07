@@ -58,8 +58,8 @@ test('a chosen season or time of day wins over the clock; occasions stay with th
   const autoSeason = decorState(now, {season: 'auto', daypart: 'night'});
   assert.deepEqual([autoSeason.season, autoSeason.daypart, autoSeason.occasion], ['winter', 'night', 'christmas']);
   // Whatever a browser kept is checked before it is used.
-  assert.deepEqual(readChoice({season: 'monsoon', daypart: 42, motion: 'no'}), {season: 'auto', daypart: 'auto', motion: true});
-  assert.deepEqual(readChoice(null), {season: 'auto', daypart: 'auto', motion: true});
-  assert.deepEqual(readChoice({season: 'spring', daypart: 'dawn', motion: false}), {season: 'spring', daypart: 'dawn', motion: false});
-  assert.equal(decorState(now, {motion: false}).motion, false);
+  assert.deepEqual(readChoice({season: 'monsoon', daypart: 42, motion: 'no', backdrop: 0}), {season: 'auto', daypart: 'auto', motion: true, backdrop: true});
+  assert.deepEqual(readChoice(null), {season: 'auto', daypart: 'auto', motion: true, backdrop: true});
+  assert.deepEqual(readChoice({season: 'spring', daypart: 'dawn', motion: false, backdrop: false}), {season: 'spring', daypart: 'dawn', motion: false, backdrop: false});
+  assert.deepEqual([decorState(now, {motion: false}).motion, decorState(now).backdrop, decorState(now, {backdrop: false}).backdrop], [false, true, false]);
 });

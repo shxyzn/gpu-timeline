@@ -15,7 +15,7 @@ body[data-daypart=dusk]{--decor-tint:#f8dcd2;--decor-sky:linear-gradient(180deg,
 body[data-daypart=night]{--decor-tint:#d9e0ef;--decor-sky:linear-gradient(180deg,#0a1431 0,#182850 55%,#2b3c6c 100%)}
 /* The sky sits under the page, so the page itself must not paint over it: the body's own
    background goes, and the calm column below brings the same grey back under the content. */
-html body[data-season][data-daypart]{background:transparent}
+html body[data-season][data-daypart]:not([data-decor-backdrop=off]){background:transparent}
 .decor-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--decor-sky,#f4f6f8);
   /* The margin beside the content column (1280px wide, plus a little air). */
   --gutter:max(0px,calc((100vw - 1296px) / 2));--orb:clamp(0px,calc(var(--gutter) - 14px),104px)}
@@ -115,7 +115,11 @@ body[data-daypart=night] :is(.decor-scene,.decor-branch,.decor-ground){filter:br
 .ws-hero .ws-hero-text>p{margin:0;color:var(--muted);font-size:14px;line-height:1.7;word-break:keep-all}
 
 /* The choice of decoration: a small pill that opens a light panel. */
-.ws-decor{margin-top:14px}
+.ws-decor-tools{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:14px}
+.ws-decor{min-width:0}
+.ws-decor-quick{min-height:32px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.72);color:#1d1d1f;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.ws-hero[data-daypart=night] .ws-decor-quick{background:rgba(255,255,255,.16);color:#fff}
+.ws-decor-quick:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
 .ws-decor summary{display:inline-flex;align-items:center;min-height:32px;padding:0 14px;border-radius:99px;background:rgba(255,255,255,.72);color:#1d1d1f;font-size:12.5px;font-weight:600;cursor:pointer;list-style:none}
 .ws-decor summary::-webkit-details-marker{display:none}
 .ws-decor summary::after{content:"";width:6px;height:6px;margin:-3px 0 0 9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg)}
