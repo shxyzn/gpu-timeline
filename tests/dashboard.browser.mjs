@@ -1392,8 +1392,8 @@ try {
       assert.ok(await fits(reader),'the decorated home overflows');
     }
     // The page background can be switched off from the home: the plain grey page comes back, with
-    // no sky, scenery, particles or lights; the home's own scene stays. Test server only for now.
-    if(site.profile==='test'){
+    // no sky, scenery, particles or lights; the home's own scene stays. On both sites.
+    {
       const quick=reader.locator('.ws-decor-quick');
       assert.equal(await quick.innerText(),'배경 장식 끄기');
       await quick.click();

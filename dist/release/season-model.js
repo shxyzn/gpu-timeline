@@ -71,14 +71,16 @@ export function greetingOf({season, daypart, occasion, month, day}) {
 }
 
 // What to draw now. `choice` is what this browser picked: a season and a time of day, each
-// 'auto' or a fixed value, and whether decorations move at all.
-export const DEFAULT_CHOICE = Object.freeze({season: 'auto', daypart: 'auto', motion: true});
+// 'auto' or a fixed value, whether decorations move at all, and whether the page background
+// (sky, scenery beside the content, falling particles, lights) is decorated.
+export const DEFAULT_CHOICE = Object.freeze({season: 'auto', daypart: 'auto', motion: true, backdrop: true});
 export function readChoice(value) {
   const choice = value && typeof value === 'object' ? value : {};
   return {
     season: choice.season === 'auto' || Object.hasOwn(SEASONS, choice.season) ? choice.season : 'auto',
     daypart: choice.daypart === 'auto' || Object.hasOwn(DAYPARTS, choice.daypart) ? choice.daypart : 'auto',
     motion: choice.motion !== false,
+    backdrop: choice.backdrop !== false,
   };
 }
 export function decorState(now = Date.now(), choice = DEFAULT_CHOICE) {
@@ -88,6 +90,6 @@ export function decorState(now = Date.now(), choice = DEFAULT_CHOICE) {
   const daypart = picked.daypart === 'auto' ? realDaypart : picked.daypart;
   // An occasion belongs to the real calendar: it shows only while the season is left to it.
   const occasion = picked.season === 'auto' ? occasionOf(time.month, time.day, calendarDay(now)?.holiday) : null;
-  const state = {season, daypart, occasion, motion: picked.motion, choice: picked, month: time.month, day: time.day, date: time.date};
+  const state = {season, daypart, occasion, motion: picked.motion, backdrop: picked.backdrop, choice: picked, month: time.month, day: time.day, date: time.date};
   return {...state, label: `${SEASONS[season]} · ${DAYPARTS[daypart]}`, greeting: greetingOf(state)};
 }

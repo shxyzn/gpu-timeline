@@ -2,7 +2,7 @@
 // sparkles and fireflies, autumn leaves, a sky that follows the time of day, and Christmas
 // lights in December. Decoration only: everything here is aria-hidden and ignores the pointer.
 // The choice of season, time of day and motion is kept per browser (localStorage).
-import {SEASONS,DAYPARTS,decorState,readChoice} from './season-model.js?v=workspace-14';
+import {SEASONS,DAYPARTS,decorState,readChoice} from './season-model.js?v=workspace-15';
 
 const KEY='cvml.workspace.decor.v1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -51,10 +51,10 @@ function stars(count){
 
 // ---- The sky behind every page -------------------------------------------------------------
 function apply(){
-  const next=decorState(Date.now(),choice),key=JSON.stringify([next.season,next.daypart,next.occasion,next.motion,next.greeting]);
+  const next=decorState(Date.now(),choice),key=JSON.stringify([next.season,next.daypart,next.occasion,next.motion,next.backdrop,next.greeting]);
   const changed=key!==drawn;state=next;drawn=key;
   const body=document.body;
-  Object.assign(body.dataset,{season:state.season,daypart:state.daypart,decorMoving:moving()?'on':'off'});
+  Object.assign(body.dataset,{season:state.season,daypart:state.daypart,decorMoving:moving()?'on':'off',decorBackdrop:state.backdrop?'on':'off'});
   if(state.occasion)body.dataset.occasion=state.occasion;else delete body.dataset.occasion;
   if(!changed)return;
   let sky=document.getElementById('decor-sky');
@@ -62,15 +62,18 @@ function apply(){
   // The sign-in page has nothing but its card, so the whole page is sky. The workspace keeps a
   // calm column under its content and shows the scene beside it.
   const entry=!!document.querySelector('.entry');sky.dataset.page=entry?'entry':'workspace';
-  sky.innerHTML=backdrop(entry)+(moving()?particles('page',state.season==='winter'?34:22):'');
+  // With the background switched off the page is its plain grey again: no sky, no scenery, no
+  // particles and no lights. The home's own scene stays.
+  sky.hidden=!state.backdrop;
+  sky.innerHTML=state.backdrop?backdrop(entry)+(moving()?particles('page',state.season==='winter'?34:22):''):'';
   // Christmas lights hang over the bar of the workspace and the sign-in card.
   for(const holder of document.querySelectorAll('.ws-bar,.entry')){
     let lights=holder.querySelector(':scope>.decor-lights');
-    if(state.occasion==='christmas'&&!lights){
+    if(state.occasion==='christmas'&&state.backdrop&&!lights){
       lights=document.createElement('span');lights.className='decor-lights';lights.setAttribute('aria-hidden','true');
       lights.innerHTML=Array.from({length:22},(_,i)=>`<i style="--c:${['#e53935','#fbc02d','#43a047','#1e88e5','#ec407a'][i%5]};--delay:${(i%7)*.35}s"></i>`).join('');
       holder.append(lights);
-    }else if(state.occasion!=='christmas')lights?.remove();
+    }else if(state.occasion!=='christmas'||!state.backdrop)lights?.remove();
   }
   document.dispatchEvent(new CustomEvent('decor:change'));
 }
@@ -184,11 +187,13 @@ const CLOUD='<svg viewBox="0 0 120 50"><path d="M20 46H100A18 18 0 0 0 96 10A26 
 function pickerHTML(){
   const chip=(group,value,label)=>{const on=choice[group]===value;return `<button type="button" data-decor-${group}="${value}" data-decor-key="${group}:${value}" aria-pressed="${on}">${label}</button>`;};
   const auto=choice.season==='auto'&&choice.daypart==='auto';
-  return `<details class="ws-decor"${pickerOpen?' open':''}><summary data-decor-key="summary">장식 · ${esc(state.label)}${auto?' · 자동':''}</summary><div class="ws-decor-panel">
+  return `<div class="ws-decor-tools"><details class="ws-decor"${pickerOpen?' open':''}><summary data-decor-key="summary">장식 · ${esc(state.label)}${auto?' · 자동':''}</summary><div class="ws-decor-panel">
     <div class="ws-decor-row" role="group" aria-label="계절"><span>계절</span>${chip('season','auto','자동')}${Object.entries(SEASONS).map(([v,l])=>chip('season',v,l)).join('')}</div>
     <div class="ws-decor-row" role="group" aria-label="시간"><span>시간</span>${chip('daypart','auto','자동')}${Object.entries(DAYPARTS).map(([v,l])=>chip('daypart',v,l)).join('')}</div>
+    <div class="ws-decor-row"><span>배경</span><button type="button" data-decor-backdrop data-decor-key="backdrop" aria-pressed="${choice.backdrop}">${choice.backdrop?'배경 장식 켜짐':'배경 장식 꺼짐'}</button></div>
     <div class="ws-decor-row"><span>움직임</span><button type="button" data-decor-motion data-decor-key="motion" aria-pressed="${choice.motion}">${choice.motion?'움직이는 장식 켜짐':'움직이는 장식 꺼짐'}</button>${reduced?.matches?'<small>기기 설정에서 움직임 줄이기가 켜져 있어 멈춘 장식만 보여요.</small>':''}</div>
-    <p>자동이면 오늘 날짜와 시간(한국 기준)에 맞춰 바뀌어요. 고른 장식은 이 브라우저에만 저장돼요.</p></div></details>`;
+    <p>자동이면 오늘 날짜와 시간(한국 기준)에 맞춰 바뀌어요. 고른 장식은 이 브라우저에만 저장돼요.</p></div></details>
+    <button type="button" class="ws-decor-quick" data-decor-backdrop data-decor-key="backdrop-quick">${choice.backdrop?'배경 장식 끄기':'배경 장식 켜기'}</button></div>`;
 }
 // The home page's greeting: a small landscape for the season under a sky for the time of day.
 export function homeHero(name){
@@ -203,10 +208,11 @@ export const decor=()=>state;
 // ---- Choosing ------------------------------------------------------------------------------
 document.addEventListener('click',event=>{
   // Buttons only: the page itself carries data-decor-* attributes too.
-  const target=event.target.closest?.('button[data-decor-season],button[data-decor-daypart],button[data-decor-motion]');
+  const target=event.target.closest?.('button[data-decor-season],button[data-decor-daypart],button[data-decor-motion],button[data-decor-backdrop]');
   if(!target)return;
   if(target.dataset.decorSeason)choice={...choice,season:target.dataset.decorSeason};
   else if(target.dataset.decorDaypart)choice={...choice,daypart:target.dataset.decorDaypart};
+  else if(target.hasAttribute('data-decor-backdrop'))choice={...choice,backdrop:!choice.backdrop};
   else choice={...choice,motion:!choice.motion};
   choice=readChoice(choice);save();apply();
 });
