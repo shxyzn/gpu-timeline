@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 1661,
-  "updated_at": "2026-12-07T08:48:32.852Z",
+  "revision": 1662,
+  "updated_at": "2026-12-07T09:03:41.193Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -97,8 +97,8 @@
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-07T08:46:35.536Z",
-      "attempted_at": "2026-12-07T08:46:35.310Z",
+      "checked_at": "2026-12-07T09:03:41.193Z",
+      "attempted_at": "2026-12-07T09:03:40.950Z",
       "error": null
     },
     {
