@@ -1,6 +1,6 @@
 # GPU Timeline
 
-v3.0: 정식 화면이 로그인 후 열리는 **CVML Workspace**가 됐습니다. 홈, 연구과제 실적 관리, GPU 대시보드를 한곳에서 씁니다. [작업 공간 안내](WORKSPACE.md) · [모니터링 연결 안내](MONITORING.md) · [열기](https://shxyzn.github.io/gpu-timeline/) · [변경 이력](CHANGELOG.md)
+v3.1: 로그인 후 열리는 **CVML Workspace**에서 홈, 연구과제 실적 관리, GPU 대시보드를 한곳에서 씁니다. 계절과 시간에 따라 바뀌는 장식, 목표 표 복사·캘린더 파일·최근 변경이 더해졌습니다. [작업 공간 안내](WORKSPACE.md) · [모니터링 연결 안내](MONITORING.md) · [열기](https://shxyzn.github.io/gpu-timeline/) · [변경 이력](CHANGELOG.md)
 
 SSH로 사용하는 여러 서버의 GPU 실험과 예상 종료시간을 조회하는 대시보드입니다. 현재 여유 GPU와 실행 중 GPU/API 실험을 먼저 보여주며, 타임라인·자원과 비용·서버 상태·연구실 장비 주문과 배송을 탭으로 확인합니다.
 
