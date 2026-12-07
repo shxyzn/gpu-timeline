@@ -1475,7 +1475,12 @@ try {
     assert.equal(await admin.locator('#rs-feedback').innerText(),'과제를 추가했어요.');
     const added=researchDoc.projects.find(project=>project.name==='NRF 경량화 과제');
     assert.deepEqual([added.updated_by,added.targets.length,researchDoc.revision],['테스트 사용자',2,5]);
-    assert.equal(/NRF|RS-2026|기술이전/.test(JSON.stringify(researchSealed)),false);
+    // The records travel only as ciphertext. The ciphertext is random base64, which can spell
+    // "NRF" by chance (about one save in a hundred), so the names are looked for everywhere else.
+    {const {data:cipherText,iv,...envelope}=researchSealed;
+      assert.equal(/^[A-Za-z0-9+/]+=*$/.test(cipherText)&&/^[A-Za-z0-9+/]+=*$/.test(iv),true);
+      assert.equal(/NRF|RS-2026|기술이전/.test(JSON.stringify(envelope)),false);
+      assert.equal(/RS-2026|기술이전/.test(cipherText),false);}
     const fresh=admin.locator(`[data-rs-project="${added.id}"]`);
     assert.match(await fresh.locator('.rs-verdict').innerText(),/SCI\(E\) 논문 2편 · 기술이전 1건 더 필요/);
     await fresh.locator('[data-rs-action=output-for]').click();
