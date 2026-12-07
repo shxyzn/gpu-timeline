@@ -1,11 +1,11 @@
 import {dashboardView} from '../app.js?patch=workspace-4';
-import {GATE} from './gate.js?v=workspace-13';
-import {currentSession} from './session.js?v=workspace-13';
-import {researchState} from './research-board.js?v=workspace-13';
-import {availableCurrentView} from './availability-model.js?v=workspace-13';
-import {ddayLabel,recentChanges} from './research-model.js?v=workspace-13';
-import {PROFILE} from './profile.js?v=workspace-13';
-import {homeHero} from './season.js?v=workspace-13';
+import {GATE} from './gate.js?v=workspace-14';
+import {currentSession} from './session.js?v=workspace-14';
+import {researchState} from './research-board.js?v=workspace-14';
+import {availableCurrentView} from './availability-model.js?v=workspace-14';
+import {ddayLabel,recentChanges} from './research-model.js?v=workspace-14';
+import {PROFILE} from './profile.js?v=workspace-14';
+import {homeHero} from './season.js?v=workspace-14';
 
 // Shell of the test-server workspace: one bar to move between the home, the research tracker
 // and the GPU dashboard, and a home that summarises both. The URL hash names the view, so the

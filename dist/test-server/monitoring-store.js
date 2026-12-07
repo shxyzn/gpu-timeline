@@ -1,6 +1,6 @@
 import {GitHubEditsStore,encodeJSON,decodeJSON} from '../edits.js?v=1.2.0';
-import {emptyMonitoring,validateMonitoring,validateConfig} from './monitoring-model.js?v=workspace-13';
-import {PROFILE} from './profile.js?v=workspace-13';
+import {emptyMonitoring,validateMonitoring,validateConfig} from './monitoring-model.js?v=workspace-14';
+import {PROFILE} from './profile.js?v=workspace-14';
 
 export class MonitoringStore {
   constructor(dashboard,fetcher=(...args)=>fetch(...args)){

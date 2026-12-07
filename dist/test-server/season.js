@@ -2,7 +2,7 @@
 // sparkles and fireflies, autumn leaves, a sky that follows the time of day, and Christmas
 // lights in December. Decoration only: everything here is aria-hidden and ignores the pointer.
 // The choice of season, time of day and motion is kept per browser (localStorage).
-import {SEASONS,DAYPARTS,decorState,readChoice} from './season-model.js?v=workspace-13';
+import {SEASONS,DAYPARTS,decorState,readChoice} from './season-model.js?v=workspace-14';
 
 const KEY='cvml.workspace.decor.v1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -59,7 +59,10 @@ function apply(){
   if(!changed)return;
   let sky=document.getElementById('decor-sky');
   if(!sky){sky=document.createElement('div');sky.id='decor-sky';sky.className='decor-sky';sky.setAttribute('aria-hidden','true');body.prepend(sky);}
-  sky.innerHTML=moving()?particles('page',state.season==='winter'?34:22):'';
+  // The sign-in page has nothing but its card, so the whole page is sky. The workspace keeps a
+  // calm column under its content and shows the scene beside it.
+  const entry=!!document.querySelector('.entry');sky.dataset.page=entry?'entry':'workspace';
+  sky.innerHTML=backdrop(entry)+(moving()?particles('page',state.season==='winter'?34:22):'');
   // Christmas lights hang over the bar of the workspace and the sign-in card.
   for(const holder of document.querySelectorAll('.ws-bar,.entry')){
     let lights=holder.querySelector(':scope>.decor-lights');
@@ -96,9 +99,10 @@ function blossomTree(x,y,scale){
 function roundTree(x,y,scale,colors){
   return `<g transform="translate(${x} ${y}) scale(${scale})"><rect x="-3.5" y="-30" width="7" height="30" fill="#7a5236"/><circle cy="-46" r="24" fill="${colors[0]}"/><circle cx="-14" cy="-34" r="15" fill="${colors[1]}"/><circle cx="15" cy="-36" r="16" fill="${colors[2]}"/></g>`;
 }
+const HILLS={spring:['#cde8b5','#a9d68e'],summer:['#9fd4a0','#f3dfae'],autumn:['#efcf9d','#e0a868'],winter:['#e9f0f8','#ffffff']};
 function land(){
   const s=state.season,parts=[];
-  const hills={spring:['#cde8b5','#a9d68e'],summer:['#9fd4a0','#f3dfae'],autumn:['#efcf9d','#e0a868'],winter:['#e9f0f8','#ffffff']}[s];
+  const hills=HILLS[s];
   parts.push(`<path d="M0 70Q150 20 320 56T640 44T960 60T1200 38V120H0Z" fill="${hills[0]}"/>`);
   if(s==='summer'){
     parts.push('<path d="M0 78H1200V120H0Z" fill="#4fb3e3"/><path class="decor-wave" d="M0 82Q25 76 50 82T100 82T150 82T200 82T250 82T300 82T350 82T400 82T450 82T500 82T550 82T600 82T650 82T700 82T750 82T800 82T850 82T900 82T950 82T1000 82T1050 82T1100 82T1150 82T1200 82T1250 82T1300 82" stroke="#bfe8fb" stroke-width="3" fill="none"/>');
@@ -118,14 +122,63 @@ function land(){
   }
   return `<svg class="ws-hero-land" viewBox="0 0 1200 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">${parts.join('')}</svg>`;
 }
-function celestial(){
+function celestial(id='hero',name='ws-hero-orb'){
   const d=state.daypart;
   if(d==='night'){
     const full=state.occasion==='chuseok';
-    return `<svg class="ws-hero-orb" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="decor-moon-glow"><stop offset="0" stop-color="#fff7d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#decor-moon-glow)"/>${full?'<circle cx="60" cy="60" r="26" fill="#fff4c2"/>':'<path d="M70 34A28 28 0 1 0 78 80A22 22 0 1 1 70 34Z" fill="#fff4c2"/>'}</svg>`;
+    return `<svg class="${name}" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="${id}-moon-glow"><stop offset="0" stop-color="#fff7d6" stop-opacity=".55"/><stop offset="1" stop-color="#fff7d6" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="56" fill="url(#${id}-moon-glow)"/>${full?'<circle cx="60" cy="60" r="26" fill="#fff4c2"/>':'<path d="M70 34A28 28 0 1 0 78 80A22 22 0 1 1 70 34Z" fill="#fff4c2"/>'}</svg>`;
   }
   const color={dawn:'#ffb48a',day:{spring:'#ffd36b',summer:'#ffc93c',autumn:'#ffbf5e',winter:'#ffe6a3'}[state.season],dusk:'#ff8a4c'}[d];
-  return `<svg class="ws-hero-orb ws-hero-sun" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="decor-sun-glow"><stop offset=".35" stop-color="${color}" stop-opacity=".6"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#decor-sun-glow)"/><circle cx="60" cy="60" r="24" fill="${color}"/></svg>`;
+  return `<svg class="${name} ws-hero-sun" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="${id}-sun-glow"><stop offset=".35" stop-color="${color}" stop-opacity=".6"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#${id}-sun-glow)"/><circle cx="60" cy="60" r="24" fill="${color}"/></svg>`;
+}
+// ---- The page background: sky, sun or moon, a branch and two corner scenes ----------------
+const MAPLE=[[50,0],[61,24],[82,14],[76,38],[100,42],[80,58],[88,76],[62,70],[54,100],[46,100],[38,70],[12,76],[20,58],[0,42],[24,38],[18,14],[39,24]];
+const maple=(x,y,size,color,turn)=>`<polygon transform="translate(${x} ${y}) rotate(${turn}) translate(${-size/2} ${-size/2})" points="${MAPLE.map(([a,b])=>`${(a*size/100).toFixed(1)},${(b*size/100).toFixed(1)}`).join(' ')}" fill="${color}"/>`;
+const flower=(x,y,r,color)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*r).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*r).toFixed(1)}" r="${(r*.85).toFixed(1)}" fill="${color}"/>`).join('')}<circle r="${(r*.55).toFixed(1)}" fill="#ffe08a"/></g>`;
+// A branch reaching in from the top-left corner, dressed for the season.
+function branch(){
+  const s=state.season,xmas=state.occasion==='christmas';
+  const spots=[[34,22],[62,28],[92,40],[96,70],[104,94],[124,48],[148,120],[152,96],[172,72],[200,86],[226,100],[252,72],[262,116]];
+  const parts=['<path d="M-10 16C60 28 120 40 172 70S240 108 272 120" stroke="#6b4a32" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M92 38C102 60 96 80 104 96M162 66C152 88 160 104 150 122M212 92C232 92 246 82 254 70" stroke="#6b4a32" stroke-width="4" fill="none" stroke-linecap="round"/>'];
+  if(s==='spring')parts.push(...spots.map(([x,y],i)=>flower(x,y,i%3?5.5:6.5,i%2?'#ffc7d9':'#ffb0c8')));
+  else if(s==='autumn')parts.push(...spots.map(([x,y],i)=>maple(x,y,i%3?16:20,['#e4572e','#f08a24','#c8402f','#f2c230'][i%4],(i*47)%90-45)));
+  else if(s==='summer')parts.push(...spots.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="11" ry="5.5" transform="rotate(${(i*53)%120-60} ${x} ${y})" fill="${i%2?'#5fae5a':'#7cc46b'}"/>`));
+  else{
+    parts.push(...spots.map(([x,y],i)=>`<path transform="translate(${x} ${y}) rotate(${(i*37)%60-30})" d="M0 0l-11-8M0 0l-13-1M0 0l-11 6M0 0l11-8M0 0l13-1M0 0l11 6" stroke="${i%2?'#2f6450':'#3b7a5f'}" stroke-width="2.6" stroke-linecap="round"/>`));
+    parts.push('<path d="M-6 12C40 18 90 30 130 46" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".95"/><path d="M180 70C204 82 230 96 256 104" stroke="#fff" stroke-width="3.5" stroke-linecap="round" fill="none"/>');
+    if(xmas)parts.push(...[[96,70,'#e53935'],[150,122,'#fbc02d'],[200,86,'#1e88e5'],[254,72,'#e53935'],[62,28,'#fbc02d']].map(([x,y,c],i)=>`<g class="decor-ornament" style="--delay:${i*.5}s"><line x1="${x}" y1="${y}" x2="${x}" y2="${y+18}" stroke="#b9a26b" stroke-width="1.2"/><circle cx="${x}" cy="${y+25}" r="7.5" fill="${c}"/><circle cx="${x-2.5}" cy="${y+22.5}" r="2" fill="#fff" opacity=".7"/></g>`));
+  }
+  return `<svg class="decor-branch" viewBox="0 0 280 190" aria-hidden="true">${parts.join('')}</svg>`;
+}
+// A small landscape in a bottom corner. The element nearest the edge shows first: a narrow
+// margin beside the content shows one tree, a wide one the whole scene.
+function cornerScene(side){
+  const s=state.season,xmas=state.occasion==='christmas',right=side==='right',parts=[];
+  const at=x=>right?400-x:x;
+  // Hills are drawn for the left corner and mirrored for the right one, so both meet the
+  // ground between them (on the sign-in page) at the same height.
+  const hills=body=>`<g${right?' transform="translate(400 0) scale(-1 1)"':''}>${body}</g>`;
+  parts.push(hills(`<path d="M0 128Q100 108 200 132T400 152V200H0Z" fill="${HILLS[s][0]}"/>`));
+  if(s==='summer'&&right){
+    parts.push('<path d="M0 150H400V200H0Z" fill="#4fb3e3"/><path class="decor-wave" d="M0 156Q12 151 25 156T50 156T75 156T100 156T125 156T150 156T175 156T200 156T225 156T250 156T275 156T300 156T325 156T350 156T375 156T400 156T425 156T450 156" stroke="#bfe8fb" stroke-width="3" fill="none"/><path d="M0 200Q120 172 260 178T400 176V200Z" fill="#f3dfae"/>');
+    parts.push('<g transform="translate(250 152) scale(1.5)"><path d="M0 0H44L38 8H6Z" fill="#c0563b"/><path d="M22-2V-40L42-4Z" fill="#fff"/><path d="M20-2V-32L6-4Z" fill="#ffe0b2"/></g>');
+  }else parts.push(hills(`<path d="M0 166Q120 150 240 162T400 168V200H0Z" fill="${s==='summer'?'#f3dfae':HILLS[s][1]}"/>`));
+  if(s==='winter'){
+    if(right&&xmas)parts.push(`<g transform="translate(322 190) scale(1.35)">${christmasTree(0,0)}</g>`);else parts.push(tree(at(48),186,1.35,true));
+    parts.push(right?tree(at(150),184,.95,true):snowman(150,190),tree(at(258),182,.8,true));
+  }else if(s==='spring')parts.push(blossomTree(at(56),186,1.7),blossomTree(at(176),186,1.2),blossomTree(at(286),184,.95));
+  else if(s==='autumn')parts.push(roundTree(at(56),186,1.65,right?['#c8442f','#e4572e','#f08a24']:['#e8772e','#c8442f','#f2a33a']),roundTree(at(176),186,1.2,['#f2c230','#e8a92a','#f6d14d']),roundTree(at(290),184,.95,['#e8772e','#f2a33a','#c8442f']));
+  else if(!right)parts.push('<g transform="translate(62 192) scale(1.6)"><path d="M0 0V-38" stroke="#7a5236" stroke-width="3"/><path d="M-26-36Q0-56 26-36Z" fill="#e53935"/><path d="M-9-36Q0-56 9-36Z" fill="#fff"/></g><g transform="translate(170 186)"><circle r="12" fill="#fff"/><path d="M-12 0A12 12 0 0 1 0-12V12A12 12 0 0 1-12 0Z" fill="#1e88e5"/><path d="M0-12A12 12 0 0 1 12 0H0Z" fill="#e53935"/></g>');
+  return `<svg class="decor-scene ${side}" viewBox="0 0 400 200" aria-hidden="true">${parts.join('')}</svg>`;
+}
+function backdrop(entry){
+  const night=state.daypart==='night',parts=[];
+  parts.push(night?stars(70):`<span class="decor-cloud a">${CLOUD}</span><span class="decor-cloud b">${CLOUD}</span>`);
+  parts.push(`<div class="decor-orb">${celestial('page','decor-orb-art')}</div>`,branch());
+  if(entry)parts.push(`<svg class="decor-ground" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 22Q300 12 600 20T1200 22V70H0Z" fill="${HILLS[state.season][0]}"/><path d="M0 38Q300 32 600 38T1200 38V70H0Z" fill="${state.season==='summer'?'#f3dfae':HILLS[state.season][1]}"/></svg>`);
+  parts.push(cornerScene('left'),cornerScene('right'));
+  if(!entry)parts.push('<div class="decor-veil"></div>');
+  return parts.join('');
 }
 const CLOUD='<svg viewBox="0 0 120 50"><path d="M20 46H100A18 18 0 0 0 96 10A26 26 0 0 0 48 8A20 20 0 0 0 18 24A12 12 0 0 0 20 46Z" fill="#fff"/></svg>';
 function pickerHTML(){

@@ -1,15 +1,50 @@
 /* Seasonal decorations (season.js). Decoration only: nothing here may change the layout of the
    pages it decorates, take the pointer, or make text harder to read. */
 
-/* ---- The sky behind every page: a light tint at the top and the season's particles ---------- */
-body[data-season=winter]{--decor-tint:#e1eaf6}
-body[data-season=spring]{--decor-tint:#fbe5ee}
-body[data-season=summer]{--decor-tint:#dcf0fb}
-body[data-season=autumn]{--decor-tint:#fbe9d3}
-body[data-daypart=dawn]{--decor-tint:#fde4d3}
-body[data-daypart=dusk]{--decor-tint:#f8dcd2}
-body[data-daypart=night]{--decor-tint:#d9e0ef}
-.decor-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,var(--decor-tint,transparent) 0,rgba(255,255,255,0) 420px)}
+/* ---- The sky behind every page ---------------------------------------------------------------
+   The whole page is sky: the season by day, warmer at dawn and dusk, deep blue at night. On the
+   workspace a calm column (.decor-veil) stays under the content, so text on the page background
+   always sits on the usual light grey; the sky and its scenery show in the margins beside it,
+   which a wide screen has more of. The sign-in page has nothing but its card and is all sky. */
+body[data-season=winter]{--decor-tint:#e1eaf6;--decor-sky:linear-gradient(180deg,#bcd3ee 0,#d9e6f5 50%,#edf3fa 100%)}
+body[data-season=spring]{--decor-tint:#fbe5ee;--decor-sky:linear-gradient(180deg,#cfe4ff 0,#efe2f4 50%,#fde9f1 100%)}
+body[data-season=summer]{--decor-tint:#dcf0fb;--decor-sky:linear-gradient(180deg,#93cdfb 0,#c3e5fc 50%,#e6f5fd 100%)}
+body[data-season=autumn]{--decor-tint:#fbe9d3;--decor-sky:linear-gradient(180deg,#ffd3a3 0,#fde3c6 50%,#fbf0e2 100%)}
+body[data-daypart=dawn]{--decor-tint:#fde4d3;--decor-sky:linear-gradient(180deg,#efb8a6 0,#f9d5c2 50%,#fdeee3 100%)}
+body[data-daypart=dusk]{--decor-tint:#f8dcd2;--decor-sky:linear-gradient(180deg,#ea8c66 0,#f2b99c 48%,#e6cfe0 100%)}
+body[data-daypart=night]{--decor-tint:#d9e0ef;--decor-sky:linear-gradient(180deg,#0a1431 0,#182850 55%,#2b3c6c 100%)}
+/* The sky sits under the page, so the page itself must not paint over it: the body's own
+   background goes, and the calm column below brings the same grey back under the content. */
+html body[data-season][data-daypart]{background:transparent}
+.decor-sky{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:var(--decor-sky,#f4f6f8);
+  /* The margin beside the content column (1280px wide, plus a little air). */
+  --gutter:max(0px,calc((100vw - 1296px) / 2));--orb:clamp(0px,calc(var(--gutter) - 14px),104px)}
+.decor-sky[data-page=entry]{--gutter:50vw;--orb:clamp(64px,14vw,120px)}
+.decor-veil{position:absolute;top:0;bottom:0;left:50%;width:1376px;transform:translateX(-50%);
+  background:linear-gradient(180deg,var(--decor-tint,#f5f5f7) 0,#f5f5f7 380px);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 40px,#000 calc(100% - 40px),transparent 100%)}
+.decor-scene{position:absolute;bottom:0;width:400px;height:200px}
+.decor-scene.left{left:0}.decor-scene.right{right:0}
+.decor-scene .land-pine{fill:#2f6450}
+.decor-ground{position:absolute;left:0;bottom:0;width:100%;height:70px}
+.decor-branch{position:absolute;top:0;left:0;width:280px;height:190px}
+.decor-orb{position:absolute;top:28px;right:calc((var(--gutter) - var(--orb)) / 2);width:var(--orb);height:var(--orb)}
+.decor-sky[data-page=entry] .decor-orb{right:9%;top:6%}
+.decor-orb-art{display:block;width:100%;height:100%}
+.decor-cloud{position:absolute;display:block;width:118px;opacity:.85;animation:decor-drift-short 60s ease-in-out infinite alternate}
+@keyframes decor-drift-short{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+.decor-cloud svg{display:block;width:100%}
+.decor-cloud.a{top:150px;left:max(8px,calc(var(--gutter) / 2 - 70px))}
+.decor-cloud.b{top:250px;right:max(8px,calc(var(--gutter) / 2 - 42px));width:84px;opacity:.7;animation-duration:80s;animation-direction:alternate-reverse}
+.decor-sky[data-page=entry] .decor-cloud.a{left:12%;top:18%}.decor-sky[data-page=entry] .decor-cloud.b{right:22%;top:30%}
+body[data-daypart=dusk] .decor-cloud{opacity:.5}
+body[data-daypart=dawn] :is(.decor-scene,.decor-branch,.decor-ground){filter:sepia(.12) brightness(1.02)}
+body[data-daypart=dusk] :is(.decor-scene,.decor-branch,.decor-ground){filter:sepia(.25) saturate(1.1) brightness(.9)}
+body[data-daypart=night] :is(.decor-scene,.decor-branch,.decor-ground){filter:brightness(.5) saturate(.8)}
+.decor-ornament circle:first-of-type{animation:decor-blink 2s ease-in-out var(--delay) infinite alternate}
+/* A margin too narrow for scenery keeps only the sky; a phone keeps the sign-in scene's right corner. */
+@media (max-width:1359px){.decor-sky[data-page=workspace] :is(.decor-scene,.decor-branch,.decor-orb,.decor-cloud){display:none}}
+@media (max-width:819px){.decor-sky[data-page=entry] .decor-scene.left{display:none}.decor-sky[data-page=entry] .decor-branch{width:200px;height:136px}}
 .decor-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;--fall:110vh}
 .decor-p{position:absolute;left:var(--x);top:-32px;display:block}
 .decor-fall .decor-p{animation:decor-fall var(--dur) linear var(--delay) infinite;will-change:transform}
@@ -108,8 +143,8 @@ body[data-daypart=night]{--decor-tint:#d9e0ef}
 /* Still decorations for anyone who asked for less motion, on the device or on the page. */
 @media (prefers-reduced-motion:reduce){
   .decor-layer{display:none}
-  .decor-lights i,.decor-bulb,.decor-star,.decor-wave,.ws-cloud{animation:none}
+  .decor-lights i,.decor-bulb,.decor-star,.decor-wave,.ws-cloud,.decor-cloud,.decor-ornament circle{animation:none}
 }
 body[data-decor-moving=off] .decor-layer{display:none}
-body[data-decor-moving=off] :is(.decor-lights i,.decor-bulb,.decor-star,.decor-wave,.ws-cloud){animation:none}
-body[data-decor-paused=on] :is(.decor-p,.decor-p b,.decor-lights i,.decor-bulb,.decor-star,.decor-wave,.ws-cloud){animation-play-state:paused}
+body[data-decor-moving=off] :is(.decor-lights i,.decor-bulb,.decor-star,.decor-wave,.ws-cloud,.decor-cloud,.decor-ornament circle){animation:none}
+body[data-decor-paused=on] :is(.decor-p,.decor-p b,.decor-lights i,.decor-bulb,.decor-star,.decor-wave,.ws-cloud,.decor-cloud,.decor-ornament circle){animation-play-state:paused}

@@ -1366,6 +1366,11 @@ try {
       assert.equal(await reader.locator('.ws-bar .decor-lights i').count(),body.occasion==='christmas'?22:0);
       assert.deepEqual(await reader.evaluate(()=>{const sky=document.getElementById('decor-sky');return [sky.getAttribute('aria-hidden'),getComputedStyle(sky).pointerEvents,getComputedStyle(sky).position];}),['true','none','fixed']);
       assert.equal(await reader.locator('.ws-hero-sky[aria-hidden=true],.ws-hero-land[aria-hidden=true]').count(),2);
+      // The page background is sky: a calm column stays under the content and the margins beside
+      // it show the scenery when the screen is wide enough (this one is 1440px).
+      assert.equal(await reader.evaluate(()=>getComputedStyle(document.body).backgroundColor),'rgba(0, 0, 0, 0)');
+      assert.deepEqual(await reader.evaluate(()=>[...document.querySelectorAll('#decor-sky :is(.decor-veil,.decor-scene,.decor-branch,.decor-orb)')].map(e=>getComputedStyle(e).display!=='none')),[true,true,true,true,true]);
+      assert.equal(await reader.locator('#decor-sky').getAttribute('data-page'),'workspace');
       // Any season and time of day can be picked; the choice stays in this browser.
       await reader.locator('.ws-decor summary').click();
       await reader.locator('[data-decor-season=summer]').click();
