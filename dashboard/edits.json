@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 1690,
-  "updated_at": "2026-12-07T15:53:21.051Z",
+  "revision": 1691,
+  "updated_at": "2026-12-07T16:07:35.873Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -88,17 +88,17 @@
       "id": "or-9e2997d1-f9bb-406e-8a98-5509d97c4f40",
       "name": "psh-2",
       "usage": {
-        "usage": 469.22390186,
-        "usage_daily": 95.15717467,
-        "usage_weekly": 95.15717467,
-        "usage_monthly": 469.22390186,
+        "usage": 496.62241678,
+        "usage_daily": 122.55568959,
+        "usage_weekly": 122.55568959,
+        "usage_monthly": 496.62241678,
         "limit": 1000,
-        "limit_remaining": 530.7760981399999,
+        "limit_remaining": 503.37758322,
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-07T15:07:35.879Z",
-      "attempted_at": "2026-12-07T15:07:35.816Z",
+      "checked_at": "2026-12-07T16:07:35.873Z",
+      "attempted_at": "2026-12-07T16:07:35.819Z",
       "error": null
     },
     {
