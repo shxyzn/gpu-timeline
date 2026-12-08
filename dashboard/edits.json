@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 1762,
-  "updated_at": "2026-12-08T11:03:33.897Z",
+  "revision": 1763,
+  "updated_at": "2026-12-08T11:08:36.255Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -30,7 +30,7 @@
         "limit_reset": null
       },
       "checked_at": "2026-11-13T07:33:47.636Z",
-      "attempted_at": "2026-12-08T10:07:35.813Z",
+      "attempted_at": "2026-12-08T11:08:35.806Z",
       "error": "unauthorized"
     },
     {
@@ -63,8 +63,8 @@
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-08T10:07:36.283Z",
-      "attempted_at": "2026-12-08T10:07:36.057Z",
+      "checked_at": "2026-12-08T11:08:36.255Z",
+      "attempted_at": "2026-12-08T11:08:36.025Z",
       "error": null
     },
     {
