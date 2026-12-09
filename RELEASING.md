@@ -6,7 +6,7 @@
 
 1. 테스트 서버의 변경을 먼저 끝냅니다(점검 공지를 켜고, 배포하고, 확인).
 2. 정식 화면의 점검 공지를 켭니다. `dist/index.html`의 `#production-maintenance-notice`에서 `hidden`을 지우고 `#production-maintenance-start`·`#production-maintenance-end`를 지금 시각과 예상 종료 시각(KST)으로 고친 뒤 배포합니다. 배포 중에는 예전 화면이 새 파일을 불러와 잠시 어긋날 수 있어서, 바꾸기 전에 먼저 알립니다.
-3. `VERSION`을 새 릴리스 번호로 바꾸고 `node scripts/promote_release.mjs`를 실행합니다.
+3. `VERSION`을 새 릴리스 번호로 올리고 `node scripts/promote_release.mjs`를 실행합니다. 정식 배포 때마다 버전을 올립니다(2026-12-09 요청). 가운데 자리를 올려 배포하는 테스트 서버 줄과 맞춥니다: `v3.3 snapshot N`을 배포하면 3.3.0입니다. 배포 뒤 테스트 서버의 다음 변경은 다음 줄(`v3.4 snapshot 1`)로 시작합니다. 앞자리는 사용자가 요청할 때만 올립니다.
    - `dist/release/`가 `dist/test-server/`의 스크립트·스타일과 같아집니다(`profile.js` 제외).
    - `dist/index.html`(작업 공간)과 `dist/login.html`(로그인)이 테스트 서버의 `preview.html`·`index.html`에서 만들어집니다. 테스트 서버 표시(`snapshot`)는 릴리스 번호로, `정식 화면` 링크는 `테스트 서버` 링크로 바뀝니다.
    - 정식 점검 공지의 표시 여부와 시각은 바꾸기 전 `dist/index.html`의 것을 그대로 넘깁니다. 배포 스크립트는 공지를 켜거나 끄지 않습니다.

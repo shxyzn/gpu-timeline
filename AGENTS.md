@@ -1,6 +1,7 @@
 # Dashboard patch workflow
 
-- Keep the current release version unless the user explicitly requests a version increase. A patch must not bump `VERSION` or the displayed release number.
+- A test-server patch must not bump `VERSION` or the displayed release number.
+- Every production release raises `VERSION` (standing request of 2026-12-09: "앞으로 정식 배포할 땐 버전도 같이 올려"). Raise the minor number (3.2.0 → 3.3.0) so it matches the staging snapshot line being released (`v3.3 snapshot N` → 3.3.0); after a release, the next staging change opens the next line (`v3.4 snapshot 1`). Raise the major number only when the user asks.
 - Keep `/test-server/` as the public staging entry: the CVML Workspace sign-in (name and shared password). Link to this entry from the production header. Use `/test-server/preview.html` for the ongoing staging workspace (home, research tracker, GPU dashboard); preserve its entry check and separate administrator login. The production footer must not link to either test page unless the user asks to restore that button.
 - All feature work happens on the test server first. Change the production site (`dist/index.html`, `dist/login.html`, `dist/release/*`) only when the user asks to release to production. Files directly under `dist/` are shared by both sites: keep production behaviour unchanged when a staging feature needs them.
 - Production is the test server promoted as it is. Do not edit the production pages or `dist/release/*` by hand: set `VERSION`, run `node scripts/promote_release.mjs`, and follow the release procedure in `RELEASING.md`. The one production file kept by hand is `dist/release/profile.js`; whatever must differ between the two sites goes into the two `profile.js` files and nowhere else.
