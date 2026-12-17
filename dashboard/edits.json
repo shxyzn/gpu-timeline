@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 2095,
-  "updated_at": "2026-12-17T09:19:12.668Z",
+  "revision": 2096,
+  "updated_at": "2026-12-17T10:13:12.683Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -81,7 +81,7 @@
         "limit_reset": null
       },
       "checked_at": "2026-12-08T22:11:35.007Z",
-      "attempted_at": "2026-12-17T09:12:12.406Z",
+      "attempted_at": "2026-12-17T10:13:12.411Z",
       "error": "unauthorized"
     },
     {
