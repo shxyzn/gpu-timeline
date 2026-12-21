@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 1065,
-  "updated_at": "2026-12-21T06:37:36.885Z",
+  "revision": 1066,
+  "updated_at": "2026-12-21T07:00:16.589Z",
   "samples": [
     {
       "key_id": "or-142590b5-5ef8-4bf0-bb15-8742bd470801",
@@ -422,6 +422,18 @@
       "at": "2026-12-21T06:37:34.500Z",
       "total": 901.0585484,
       "daily": 2.5761273
+    },
+    {
+      "key_id": "or-7ea4af97-f10a-4d13-904b-ceccef8c14ac",
+      "at": "2026-12-21T07:00:14.299Z",
+      "total": 911.72641832,
+      "daily": 4.18802095
+    },
+    {
+      "key_id": "or-08fc46fc-a21b-4b8b-bfcf-503546fac0d9",
+      "at": "2026-12-21T07:00:14.542Z",
+      "total": 0,
+      "daily": 0
     }
   ]
 }
