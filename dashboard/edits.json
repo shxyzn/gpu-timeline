@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 2159,
-  "updated_at": "2026-12-21T12:02:14.407Z",
+  "revision": 2160,
+  "updated_at": "2026-12-21T12:04:14.625Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -105,17 +105,17 @@
       "id": "or-7ea4af97-f10a-4d13-904b-ceccef8c14ac",
       "name": "kmj-3",
       "usage": {
-        "usage": 916.78592662,
-        "usage_daily": 9.24752925,
-        "usage_weekly": 9.24752925,
-        "usage_monthly": 916.78592662,
+        "usage": 918.73479364,
+        "usage_daily": 11.19639627,
+        "usage_weekly": 11.19639627,
+        "usage_monthly": 918.73479364,
         "limit": 1000,
-        "limit_remaining": 83.21407337999995,
+        "limit_remaining": 81.26520635999998,
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-21T11:03:14.233Z",
-      "attempted_at": "2026-12-21T11:03:14.118Z",
+      "checked_at": "2026-12-21T12:04:14.356Z",
+      "attempted_at": "2026-12-21T12:04:14.113Z",
       "error": null
     },
     {
@@ -131,8 +131,8 @@
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-21T11:03:14.568Z",
-      "attempted_at": "2026-12-21T11:03:14.234Z",
+      "checked_at": "2026-12-21T12:04:14.625Z",
+      "attempted_at": "2026-12-21T12:04:14.356Z",
       "error": null
     }
   ],
