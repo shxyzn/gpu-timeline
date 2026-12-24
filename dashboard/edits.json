@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 2265,
-  "updated_at": "2026-12-24T07:07:16.297Z",
+  "revision": 2266,
+  "updated_at": "2026-12-24T07:48:05.201Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -30,7 +30,7 @@
         "limit_reset": null
       },
       "checked_at": "2026-11-13T07:33:47.636Z",
-      "attempted_at": "2026-12-24T05:02:26.790Z",
+      "attempted_at": "2026-12-24T07:48:04.333Z",
       "error": "unauthorized"
     },
     {
@@ -64,7 +64,7 @@
         "limit_reset": null
       },
       "checked_at": "2026-12-08T19:13:40.206Z",
-      "attempted_at": "2026-12-24T05:02:27.033Z",
+      "attempted_at": "2026-12-24T07:48:04.561Z",
       "error": "unauthorized"
     },
     {
@@ -88,17 +88,17 @@
       "id": "or-9e2997d1-f9bb-406e-8a98-5509d97c4f40",
       "name": "psh-2",
       "usage": {
-        "usage": 959.720906886,
-        "usage_daily": 0,
-        "usage_weekly": 61.238485786,
-        "usage_monthly": 959.720906886,
+        "usage": 1000.357416362,
+        "usage_daily": 40.636509476,
+        "usage_weekly": 101.874995262,
+        "usage_monthly": 1000.357416362,
         "limit": 1000,
-        "limit_remaining": 40.279093114000034,
+        "limit_remaining": 0,
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-24T05:02:27.561Z",
-      "attempted_at": "2026-12-24T05:02:27.319Z",
+      "checked_at": "2026-12-24T07:48:05.173Z",
+      "attempted_at": "2026-12-24T07:48:04.785Z",
       "error": null
     },
     {
@@ -139,17 +139,17 @@
       "id": "or-865068ad-3511-4ba1-a54d-670f276ba33f",
       "name": "psh-3",
       "usage": {
-        "usage": 184.744835988,
-        "usage_daily": 33.473580815,
-        "usage_weekly": 184.744835988,
-        "usage_monthly": 184.744835988,
+        "usage": 254.775135246,
+        "usage_daily": 103.503880073,
+        "usage_weekly": 254.775135246,
+        "usage_monthly": 254.775135246,
         "limit": 1000,
-        "limit_remaining": 815.255164012,
+        "limit_remaining": 745.224864754,
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-24T05:02:51.849Z",
-      "attempted_at": "2026-12-24T05:02:51.849Z",
+      "checked_at": "2026-12-24T07:48:05.201Z",
+      "attempted_at": "2026-12-24T07:48:05.173Z",
       "error": null
     }
   ],
