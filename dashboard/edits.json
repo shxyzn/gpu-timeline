@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 2340,
-  "updated_at": "2026-12-25T05:03:50.104Z",
+  "revision": 2341,
+  "updated_at": "2026-12-25T05:04:50.115Z",
   "manual_jobs": [],
   "hidden_jobs": [
     {
@@ -97,8 +97,8 @@
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-25T04:03:50.129Z",
-      "attempted_at": "2026-12-25T04:03:49.854Z",
+      "checked_at": "2026-12-25T05:04:50.090Z",
+      "attempted_at": "2026-12-25T05:04:49.847Z",
       "error": null
     },
     {
@@ -139,17 +139,17 @@
       "id": "or-865068ad-3511-4ba1-a54d-670f276ba33f",
       "name": "psh-3",
       "usage": {
-        "usage": 351.912518734,
-        "usage_daily": 5.535903592,
-        "usage_weekly": 351.912518734,
-        "usage_monthly": 351.912518734,
+        "usage": 353.76618455,
+        "usage_daily": 7.389569408,
+        "usage_weekly": 353.76618455,
+        "usage_monthly": 353.76618455,
         "limit": 1000,
-        "limit_remaining": 648.0874812659999,
+        "limit_remaining": 646.2338154500001,
         "byok_usage": 0,
         "limit_reset": null
       },
-      "checked_at": "2026-12-25T04:03:50.158Z",
-      "attempted_at": "2026-12-25T04:03:50.129Z",
+      "checked_at": "2026-12-25T05:04:50.115Z",
+      "attempted_at": "2026-12-25T05:04:50.090Z",
       "error": null
     }
   ],
