@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {availableCurrentView,isUnavailable} from '../dist/test-server/availability-model.js';
+import {availableCurrentView,isUnavailable,returnSchedule,NO_RETURN_SCHEDULE,REPAIR_SERVERS} from '../dist/test-server/availability-model.js';
+import {repairPanel} from '../dist/test-server/availability-ui.js';
 const now=Date.parse('2026-11-03T06:00:00Z');
 const server=id=>({server_id:id,name:id==='server-a'?'Kimi(191)':'Leclerc(183)',updated_at:new Date(now).toISOString(),collector_ok:true,gpus:[{uuid:id+'-0',index:0,process_count:0,utilization:0}],jobs:[]});
 
@@ -31,4 +32,17 @@ test('repair designation follows server ID and removing it restores normal avail
   assert.equal(isUnavailable(a.server_id),true);assert.equal(isUnavailable('Kimi(191)'),false);
   const result=availableCurrentView([a],[a],now,1200,{});
   assert.equal(result.idle,1);assert.equal(result.total,1);assert.equal(result.excluded.length,0);assert.equal(result.gpuRows[0].state,'idle');
+});
+
+test('the return schedule is written once in the model and every panel reads it from there',()=>{
+  const kimi=REPAIR_SERVERS['server-a'];
+  // Arrival in Korea is a date; the day it can be used again is a rough guess and has to read as one.
+  assert.match(kimi.returnText,/1월 8일 국내 도착/);assert.match(kimi.returnText,/1월 18일경.*예상/);assert.match(kimi.returnShort,/1월 18일경.*예상/);
+  assert.equal(returnSchedule('server-a'),kimi.returnText);assert.equal(returnSchedule('server-a',{short:true}),kimi.returnShort);
+  // The panels have room for one line, so both sizes carry the short form.
+  for(const panel of [repairPanel('server-a'),repairPanel('server-a',{compact:true})]){assert.ok(panel.includes(kimi.returnShort+' · 기존 기록 유지'));assert.ok(!panel.includes(NO_RETURN_SCHEDULE));assert.ok(!panel.includes(kimi.returnText));}
+  // A server put under repair without a schedule still says that none is known.
+  const bare={'server-b':{label:'A/S 중',title:'사용 일시 중단',gpuCount:2}};
+  assert.equal(returnSchedule('server-b',{},bare),NO_RETURN_SCHEDULE);assert.equal(returnSchedule('server-b',{short:true},bare),NO_RETURN_SCHEDULE);
+  assert.equal(returnSchedule('server-b',{short:true},{'server-b':{returnText:'2월 복귀'}}),'2월 복귀');
 });

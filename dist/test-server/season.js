@@ -2,7 +2,7 @@
 // sparkles and fireflies, autumn leaves, a sky that follows the time of day, and Christmas
 // lights in December. Decoration only: everything here is aria-hidden and ignores the pointer.
 // The choice of season, time of day and motion is kept per browser (localStorage).
-import {SEASONS,DAYPARTS,decorState,readChoice} from './season-model.js?v=workspace-15';
+import {SEASONS,DAYPARTS,decorState,readChoice} from './season-model.js?v=workspace-16';
 
 const KEY='cvml.workspace.decor.v1';
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

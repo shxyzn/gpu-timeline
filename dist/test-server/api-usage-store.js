@@ -1,6 +1,6 @@
 import {GitHubEditsStore,encodeJSON,decodeJSON} from '../edits.js?v=1.2.0';
-import {emptyHistory,validateHistory,mergeSamples} from './api-usage-model.js?v=workspace-15';
-import {PROFILE} from './profile.js?v=workspace-15';
+import {emptyHistory,validateHistory,mergeSamples} from './api-usage-model.js?v=workspace-16';
+import {PROFILE} from './profile.js?v=workspace-16';
 
 export class APIUsageStore{
   constructor(dashboard,fetcher=(...args)=>fetch(...args)){
