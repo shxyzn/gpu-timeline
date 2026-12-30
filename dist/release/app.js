@@ -1,11 +1,11 @@
 import {dashboardView,openExperiment,refreshDashboard} from '../app.js?patch=workspace-4';
-import {progressValue,experimentPresentation,humanDuration,gpuReadings} from './current-model.js?v=workspace-15';
+import {progressValue,experimentPresentation,humanDuration,gpuReadings} from './current-model.js?v=workspace-16';
 import {health,jobETA,timestamp,apiSlot} from '../model.js';
 import {budgetUsage,dollars,usageStatus} from '../openrouter-model.js?v=1.2.0';
-import {availableCurrentView,isUnavailable} from './availability-model.js?v=workspace-15';
-import {repairPanel} from './availability-ui.js?v=workspace-15';
-import './parcel.js?v=workspace-15';
-import './parcel-board.js?v=workspace-15';
+import {availableCurrentView,isUnavailable,returnSchedule} from './availability-model.js?v=workspace-16';
+import {repairPanel} from './availability-ui.js?v=workspace-16';
+import './parcel.js?v=workspace-16';
+import './parcel-board.js?v=workspace-16';
 
 const $=id=>document.getElementById(id);
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -72,7 +72,7 @@ function renderCurrent() {
   if(view.config.mode==='demo')alerts.unshift('<div class="priority-alert neutral">예시 데이터 모드입니다.</div>');
   $('priority-alerts').innerHTML=alerts.join('');$('priority-alerts').hidden=!alerts.length;
   $('priority-overview').innerHTML=[['현재 여유',current.idle,`/ ${current.total} GPU`,'gpu'],['점유',current.busy,'GPU','gpu'],['확인 필요',current.unknown,'GPU','gpu'],['API 실행',current.apiRunning,`실험${current.apiUncertain?' · 확인 필요 '+current.apiUncertain:''}`,'api']].map(([label,count,unit,resource])=>`<button type="button" data-resource-view="${resource}" aria-label="${label} ${count} · ${resource==='api'?'API':'GPU'} 목록 보기"><span>${label}</span><strong>${count} <small>${unit}</small></strong></button>`).join('');
-  $('as-capacity-note').innerHTML=current.excluded.map(({server,gpuCount})=>`<span><strong>${esc(server.name)} · A/S 중</strong> ${gpuCount} GPU 집계 제외 · 복귀 일정 미정</span><button type="button" data-as-history="${esc(server.server_id)}">이전 실험 보기</button>`).join('');
+  $('as-capacity-note').innerHTML=current.excluded.map(({server,gpuCount})=>`<span><strong>${esc(server.name)} · A/S 중</strong> ${gpuCount} GPU 집계 제외 · ${esc(returnSchedule(server.server_id))}</span><button type="button" data-as-history="${esc(server.server_id)}">이전 실험 보기</button>`).join('');
   $('as-capacity-note').hidden=!current.excluded.length;
   $('current-updated').textContent='화면 조회 '+(view.lastFetch?clock(view.lastFetch):'—')+' KST';
   $('current-gpus').innerHTML=gpuTable(current.gpuRows,now);
@@ -138,7 +138,7 @@ document.querySelector('.priority-tabs').addEventListener('keydown',event=>{
 routeHash();
 renderCurrent();
 
-import './monitoring.js?v=workspace-15';
-import './availability.js?v=workspace-15';
+import './monitoring.js?v=workspace-16';
+import './availability.js?v=workspace-16';
 
-import './api-usage.js?v=workspace-15';
+import './api-usage.js?v=workspace-16';

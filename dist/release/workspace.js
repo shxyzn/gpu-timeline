@@ -1,11 +1,11 @@
 import {dashboardView} from '../app.js?patch=workspace-4';
-import {GATE} from './gate.js?v=workspace-15';
-import {currentSession} from './session.js?v=workspace-15';
-import {researchState} from './research-board.js?v=workspace-15';
-import {availableCurrentView} from './availability-model.js?v=workspace-15';
-import {ddayLabel,recentChanges} from './research-model.js?v=workspace-15';
-import {PROFILE} from './profile.js?v=workspace-15';
-import {homeHero} from './season.js?v=workspace-15';
+import {GATE} from './gate.js?v=workspace-16';
+import {currentSession} from './session.js?v=workspace-16';
+import {researchState} from './research-board.js?v=workspace-16';
+import {availableCurrentView,returnSchedule} from './availability-model.js?v=workspace-16';
+import {ddayLabel,recentChanges} from './research-model.js?v=workspace-16';
+import {PROFILE} from './profile.js?v=workspace-16';
+import {homeHero} from './season.js?v=workspace-16';
 
 // Shell of the test-server workspace: one bar to move between the home, the research tracker
 // and the GPU dashboard, and a home that summarises both. The URL hash names the view, so the
@@ -63,7 +63,7 @@ function gpuCard(){
   const now=Date.now(),g=availableCurrentView(view.servers,view.telemetryServers,now,view.config.stale_after_seconds||1200);
   const facts=[`점유 <strong>${g.busy}</strong> · 확인 필요 <strong>${g.unknown}</strong> · API 실험 <strong>${g.apiRunning}</strong>`];
   if(g.alerts.length)facts.push(`${g.alerts.map(a=>esc(a.server.name)).join(', ')} · 수신 상태 확인 필요`);
-  if(g.excluded.length)facts.push(`${g.excluded.map(e=>esc(e.server.name)).join(', ')} · A/S로 집계 제외`);
+  for(const e of g.excluded)facts.push(`${esc(e.server.name)} · A/S로 집계 제외 · ${esc(returnSchedule(e.server.server_id,{short:true}))}`);
   return {title:`여유 GPU ${g.idle}<small> / ${g.total}</small>`,kind:g.idle?'ok':'',facts};
 }
 function card(href,label,content,go){
